@@ -1,0 +1,152 @@
+<html>
+<head>
+    <title>50 Дверей: Марсіанська База</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="mars-bg"></div>
+
+    <div class="game-container">
+        <div id="intro-story" class="screen active">
+            <div class="story-container">
+                <div class="story-slide active" data-slide="1">
+                    <div class="story-image">🌍</div>
+                    <h2 class="story-title">Рік 2030</h2>
+                    <p class="story-text">
+                        Людство готується до найамбітнішої місії в історії -
+                        першого пілотованого польоту на Марс.
+                    </p>
+                </div>
+
+                <div class="story-slide" data-slide="2">
+                    <div class="story-image">🚀</div>
+                    <h2 class="story-title">Місія "Червона Зоря"</h2>
+                    <p class="story-text">
+                        Ви - член екіпажу космічного корабля "Одіссей".
+                        Після 7 місяців польоту ви нарешті досягли Марса.
+                    </p>
+                </div>
+
+                <div class="story-slide" data-slide="3">
+                    <div class="story-image">🌑</div>
+                    <h2 class="story-title">Марсіанська база</h2>
+                    <p class="story-text">
+                        Перед вами - покинута дослідницька база.
+                        50 дверей відокремлюють вас від центру управління.
+                    </p>
+                </div>
+
+                <div class="story-slide" data-slide="4">
+                    <div class="story-image">🔒</div>
+                    <h2 class="story-title">Загадкові коди</h2>
+                    <p class="story-text">
+                        Кожна двері захищена кодом, пов'язаним з таємницями Марса.
+                        Тільки знання про Червону планету допоможуть вам пройти далі.
+                    </p>
+                </div>
+
+                <div class="story-slide" data-slide="5">
+                    <div class="story-image">🎯</div>
+                    <h2 class="story-title">Ваша місія</h2>
+                    <p class="story-text">
+                        Розкрийте всі 50 дверей, дізнайтеся секрети Марса
+                        та досягніть центру управління базою!
+                    </p>
+                </div>
+
+                <div class="story-navigation">
+                    <button class="btn-story btn-prev" onclick="game.prevStorySlide()" onmouseenter="game.sounds.hover()">← Назад</button>
+                    <div class="story-dots" id="story-dots"></div>
+                    <button class="btn-story btn-next" onclick="game.nextStorySlide()" onmouseenter="game.sounds.hover()">Далі →</button>
+                    <button class="btn-story btn-skip" onclick="game.skipStory()" onmouseenter="game.sounds.hover()">Пропустити ⏭️</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-menu" class="screen">
+            <div class="logo">
+                <h1>50 ДВЕРЕЙ</h1>
+                <p class="subtitle">Марсіанська База</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn-primary" onclick="game.startGame()" onmouseenter="game.sounds.hover()">Нова гра</button>
+                <button class="btn-secondary" onclick="game.continueGame()" onmouseenter="game.sounds.hover()">Продовжити</button>
+                <button class="btn-secondary" onclick="game.showLevelSelect()" onmouseenter="game.sounds.hover()">Вибір рівня</button>
+            </div>
+            <div class="stats">
+                <p>Пройдено дверей: <span id="completed-doors">0</span>/50</p>
+            </div>
+        </div>
+
+        <div id="level-select" class="screen">
+            <h2>Вибір рівня</h2>
+            <div id="levels-grid" class="levels-grid"></div>
+            <button class="btn-back" onclick="game.showMainMenu()" onmouseenter="game.sounds.hover()">Назад</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="level-info">
+                    <span>Рівень: <span id="current-level">1</span></span>
+                    <span>Спроб: <span id="attempts">∞</span></span>
+                </div>
+                <div class="header-buttons">
+                    <button class="btn-sound" id="sound-toggle" onclick="game.toggleSound()" onmouseenter="game.sounds.hover()" title="Вимкнути/Увімкнути звук">🔊</button>
+                    <button class="btn-hint" onclick="game.showHint()" onmouseenter="game.sounds.hover()">💡 Підказка</button>
+                    <button class="btn-menu" onclick="game.pauseGame()" onmouseenter="game.sounds.hover()">☰</button>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <div class="puzzle-section">
+                    <div class="puzzle-container" id="puzzle-container">
+                    </div>
+
+                    <div class="hint-panel" id="hint-panel">
+                        <p id="hint-text"></p>
+                    </div>
+                </div>
+
+                <div class="door-section">
+                    <div class="door-container">
+                        <div class="door" id="door">
+                            <div>
+                                <div class="door-number" id="door-number">01</div>
+                                <div class="door-lock" id="door-lock">🔒</div>
+                                <div class="door-handle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pause-menu" class="screen overlay">
+            <div class="pause-content">
+                <h2>Пауза</h2>
+                <button class="btn-primary" onclick="game.resumeGame()" onmouseenter="game.sounds.hover()">Продовжити</button>
+                <button class="btn-secondary" onclick="game.restartLevel()" onmouseenter="game.sounds.hover()">Перезапустити рівень</button>
+                <button class="btn-secondary" onclick="game.showMainMenu()" onmouseenter="game.sounds.hover()">Головне меню</button>
+            </div>
+        </div>
+
+        <div id="victory-screen" class="screen overlay">
+            <div class="victory-content">
+                <h2>🎉 Двері відкрито!</h2>
+                <p class="victory-message" id="victory-message"></p>
+                <div class="victory-stats">
+                    <p>Рівень <span id="victory-level"></span> пройдено</p>
+                </div>
+                <button class="btn-primary" onclick="game.nextLevel()" onmouseenter="game.sounds.hover()">Наступний рівень →</button>
+                <button class="btn-secondary" onclick="game.showMainMenu()" onmouseenter="game.sounds.hover()">Головне меню</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="puzzles.js"></script>
+    <script src="game.js"></script>
+
+    <div class="credits">By DanilStudio</div>
+</body>
+</html>
